@@ -11,11 +11,11 @@ abstract: >-
   strongly isospectral spherical space forms of dimension 2d^2-1 (= 1 mod 4) with non-isomorphic Type I fundamental
   groups (smallest: S^17/Gamma_3(91,9,16) and S^17/Gamma_3(91,9,9), order 819), built from reducible
   representations; so Q5.3 is answered yes and Q5.4 no. Theorem 2: for irreducible representations, isospectral
-  (2d-1)-dimensional forms have isomorphic fundamental groups for every odd d (extending Ikeda's odd-prime case),
+  (2d-1)-dimensional forms have isomorphic fundamental groups for every odd d (extending Ikeda's odd-prime case, J. Math. Soc. Japan 35 (1983) Thm 2; Ikeda 1983 read in full, no overlap),
   via the MO 503314 theorem. Corollary: 17 is the smallest such dimension. Theorem 3: in dimension 7, isospectral space forms with Type I fundamental group have isomorphic fundamental groups. Proposition 5: the same in dimension 11 for irreducible (d,t)=(6,1); (3,2) open. Paper proofs with numerical checks;
   referees Fable (CORRECT), Gemini 4 Neon and Astra 6.2 (fixable gaps, fixed). Lean 4 (Mathlib) proof of Theorem 1's eigenvalue matching (v0.5.0). Text and code written by
   Claude Code agents directed by the author, who is responsible for the work.
-version: 0.5.0
+version: 0.5.1
 date-released: 2026-11-28
 license: Apache-2.0
 repository-code: "https://github.com/koolkao/cl-q53-isospectral-space-forms"
@@ -31,3 +31,13 @@ references:
   - type: software
     title: "MathOverflow 503314: full answer for odd d (Lean)"
     url: "https://github.com/koolkao/mo503314-two-primes"
+  - type: article
+    title: "On spherical space forms which are isospectral but not isometric"
+    authors: [{family-names: Ikeda, given-names: Akira}]
+    journal: "Journal of the Mathematical Society of Japan"
+    volume: 35
+    issue: 3
+    start: 437
+    end: 444
+    year: 1983
+    doi: "10.2969/jmsj/03530437"

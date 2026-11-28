@@ -23,7 +23,7 @@ Only the absolute values of (*) are used.
 | Result | Statement |
 |---|---|
 | Theorem 1 (§3) | For every odd prime d there are strongly isospectral pairs in dimension 2d² − 1 ≡ 1 (mod 4) with non-isomorphic Type I groups (reducible ρ). Smallest such dimension: 17, realised by S¹⁷/Γ₃(91,9,16) vs S¹⁷/Γ₃(91,9,9). **Yes to Q5.3.** These pairs are not instances of [CL, Thm 4.4], so **No to Q5.4.** |
-| Theorem 2 (§4) | d odd, ρ irreducible (dimension 2d − 1): isospectral ⇒ isomorphic groups. Extends Ikeda [Ik80b, Thm 3.1] (d prime). |
+| Theorem 2 (§4) | d odd, ρ irreducible (dimension 2d − 1): isospectral ⇒ isomorphic groups. Extends Ikeda [Ik80b, Thm 3.1] = [Ik83, Thm 2, p. 443] (d prime). The converse is [Ik83, Thm 1, p. 442]. |
 | Corollary (§3) | 17 is the smallest dimension ≡ 1 (mod 4) with such a pair. |
 | Theorem 3 (§5) | Dimension 7: isospectral space forms with a Type I group have isomorphic groups. |
 | Proposition 5 (§6) | Dimension 11, (d,t) = (6,1): isospectral ⇒ isomorphic. |
@@ -51,8 +51,9 @@ cycles C of (z^{|C|} − (product of the entries along C)), and the product alon
 
   (E)  det(z − π(A^a B^b)) = Π_{u_0=0}^{g−1} ( z^L − ξ^{a k β r^{u_0}} ω^{b/g} ).
 
-(This agrees with the formula that [CL, proof of Thm 4.4] quotes from Ikeda [Ik83, (3.9)]; we have not checked
-[Ik83] itself. The derivation above is self-contained.) Two special cases:
+(This is Ikeda's formula [Ik83, (3.9), p. 443], checked against the original: there k = 1, his ρ_l is our π, his
+ζ_{n'}^l is our ω, and his r(t) = Σ_{j=1}^{d/(d,t)} r^{(d,t)j} is our β mod m. The derivation above is
+self-contained.) Two special cases:
 - g = 1: β = Σ_{h=0}^{d−1} r^h ≡ 0 (mod m), since (r − 1)β = r^d − 1 ≡ 0 and r − 1 is a unit mod m.
   So det(z − π(A^aB^b)) = z^d − ω^b, **independent of a, k and r**.
 - g = d (b = d b'): π(A^aB^b) = diag(ξ^{a k r^u} ω^{b'})_u.
@@ -82,7 +83,9 @@ Since d is prime, g = gcd(b, d) ∈ {1, d}.
 - g = d, b = d b': the π-eigenvalues on side i are {ξ^{a s} ω^{b'} : s ∈ ⊎_j k_j H_i} (multiset). Since
   ⊎_j k_j H_1 = K = ⊎_j k'_j H_2 as multisets, the multisets agree; so do their conjugates.
 Hence Eig(ρ^{(1)}(γ)) = Eig(ρ^{(2)}(φ(γ))) for all γ, and [CL, Prop 4.3] ([Wolf01, Cor 2.13]; Sunada–DeTurck–Gordon;
-Ikeda [Ik80a, Cor 2.3] for isospectrality) gives strong isospectrality.
+Ikeda [Ik80a, Cor 2.3] = [Ik83, Cor 1.2, p. 439] for isospectrality) gives strong isospectrality. This matching
+argument is Ikeda's proof of [Ik83, Thm 1] ((3.10)–(3.11), p. 443), where it is applied to isomorphic groups
+(same r, different l); here it is applied to different subgroups H_1 ≠ H_2.
 
 (iii) Non-isomorphic. By [CL, Prop 2.5], Γ_d(m,n,r_1) ≅ Γ_d(m,n,r_2) iff ⟨r_1⟩ = ⟨r_2⟩. (Direct argument: the
 elements of order dividing m form the characteristic subgroup ⟨A_i⟩ [CL, Rem 3.4]; the conjugation action of Γ_i on
@@ -112,7 +115,8 @@ l = 1: S^17 / ρ(Γ_3(91, 9, 16)) and S^17 / ρ(Γ_3(91, 9, 9)), groups of order
 **17 is the smallest dimension ≡ 1 (mod 4) with such a pair.** In dimension 2D − 1 ≡ 1 (mod 4) every fundamental
 group is of Type I ([CL, §1]: "the fundamental group of a spherical space form of dimension congruent to
 1 (mod 4) is necessarily of Type I"; see [Wolf, Ch. 7]) with d·t = D (t = number of irreducible summands, all of dimension 2d). Dimension 1 is trivial (only circles). Dimensions 5, 9 and 13: no such pair, by Ikeda ([Ik80b, Thm 3.9] for
-dimension 5 and [Ik80b, Thm 3.1] for 9 and 13, as quoted in the [CL, Question 5.1] table). Theorem 1 gives a pair in
+dimension 5 and [Ik80b, Thm 3.1] for 9 and 13, as quoted in the [CL, Question 5.1] table; restated in [Ik83,
+Thm 2, p. 443] for noncyclic groups and odd prime d, and [Ik83, Remark 1, pp. 437–438] for dimension 5). Theorem 1 gives a pair in
 dimension 17.
 
 ## 4. Theorem 2: irreducible representations, odd d
@@ -165,9 +169,10 @@ gcd(m, d) = 1, ord_m r_i = d, gcd(r_i − 1, m) = 1, (*) for all k [MO503314, Th
 566defa, whose hypothesis `hstar` is exactly (*) for all k ∈ ℤ, with r_i ∈ ℤ, `orderOf (r_i : ZMod m) = d`,
 `Int.gcd (r_i − 1) m = 1`, `Nat.Coprime m d` and `Odd d`] — ⟨r_1⟩ = ⟨r_2⟩, so Γ_1 ≅ Γ_2 by [CL, Prop 2.5]. ∎
 
-Remarks. (1) Theorem 2 extends the *irreducible* part of Ikeda [Ik80b, Thm 3.1] (d odd prime) to every odd d: the
-fundamental group is audible among (2d−1)-dimensional space forms whose Type I group has this d (one irreducible
-summand). For composite odd D the unrestricted statement "dimension 2D − 1 ⇒ isomorphic groups" is false, by
+Remarks. (1) Theorem 2 extends the *irreducible* part of Ikeda [Ik80b, Thm 3.1] = [Ik83, Thm 2, p. 443] (d odd
+prime) to every odd d: the fundamental group is audible among (2d−1)-dimensional space forms whose Type I group has
+this d (one irreducible summand). Together with [Ik83, Thm 1, p. 442] (irreducible, isomorphic noncyclic Type 1
+groups ⇒ isospectral) this gives, for every odd d ≥ 3: isospectral ⇔ isomorphic groups, extending [Ik83, Thm 2]. For composite odd D the unrestricted statement "dimension 2D − 1 ⇒ isomorphic groups" is false, by
 Theorem 1 (D = 9: groups with d = 3, three summands, dimension 17). (2) Step 1 holds for any number t
 of summands and any d: isospectrality of the Type I space forms implies isospectrality of the lens spaces
 L(m; ⊎_j k_j H_1) and L(m; ⊎_j k'_j H_2) (Colantonio [2609.01920] uses the analogous reduction for d = 2). Theorem 1
@@ -407,8 +412,11 @@ out lens isospectrality for m = pq with H_1 = ⟨(x,y)⟩, H_2 = ⟨(x,y²)⟩ a
   equivariant cobordant, Compositio Math. 56 (1985) 171–200 (as cited in [CL]; it proves that Ikeda's examples
   [Ik83] are strongly isospectral).
 - [Ik80a] A. Ikeda, On the spectrum of a Riemannian manifold of positive constant curvature, Osaka J. Math. 17 (1980) 75–93.
-- [Ik80b] A. Ikeda, On the spectrum of a Riemannian manifold of positive constant curvature II, Osaka J. Math. 17 (1980) 691–762.
-- [Ik83] A. Ikeda, On spherical space forms which are isospectral but not isometric, J. Math. Soc. Japan 35 (1983) 437–444.
+- [Ik80b] A. Ikeda, On the spectrum of a Riemannian manifold of positive constant curvature II, Osaka J. Math. 17 (1980) 691–702, doi:10.18910/10475.
+- [Ik83] A. Ikeda, On spherical space forms which are isospectral but not isometric, J. Math. Soc. Japan 35 (1983)
+  437–444, doi:10.2969/jmsj/03530437 (read in full for v0.5.1). It treats only isomorphic groups (Thms 1, 3, 4) and
+  restates the odd-prime case (Thm 2); it contains none of our Theorems 1–3, Proposition 5 or the answers to
+  Q5.3/Q5.4.
 - [Wolf] J. A. Wolf, Spaces of Constant Curvature, 6th ed., AMS Chelsea, 2011; [Wolf01] J. A. Wolf, Isospectrality for spherical space forms, Results Math. 40 (2001) 321–338,
   doi:10.1007/BF03322715 (Cor. 2.13: almost conjugate groups give strongly isospectral quotients, as cited in
   [CL, Prop 4.3]); the representation classification is used via [CL, Thm 4.1] (= [Wolf, Thm 5.5.10]).

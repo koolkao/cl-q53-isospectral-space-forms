@@ -12,7 +12,7 @@ real 2d-dimensional representations of [CL, Thm 4.1] = [Wolf, Thm 5.5.10]; ξ = 
 > fundamental groups?
 
 **Answer.** Yes in general (Theorem 1; smallest dimension 17), but **no** when the representations are irreducible
-(Theorem 2, every odd d; Ikeda [Ik80b, Thm 3.1] did odd prime d). Theorem 1 also answers [CL, Question 5.4]
+(Theorem 2, every odd d; Ikeda [Ik80b, Thm 3.1] = [Ik83, Thm 2, p. 443] did odd prime d). Theorem 1 also answers [CL, Question 5.4]
 ("Does Theorem 4.4 explain all pairs?") in the negative: Theorem 4.4 needs n = 2d (so d is a power of 2), while here
 d is an odd prime and n = d².
 
@@ -35,8 +35,8 @@ cycles C of (z^{|C|} − (product of the entries along C)), and the product alon
 
   (E)  det(z − π(A^a B^b)) = Π_{u_0=0}^{g−1} ( z^L − ξ^{a k β r^{u_0}} ω^{b/g} ).
 
-(This agrees with the formula that [CL, proof of Thm 4.4] quotes from Ikeda [Ik83, (3.9)]; the derivation above
-is self-contained. Superseded by CONSOLIDATED.md.) Two special cases:
+(This is Ikeda's formula [Ik83, (3.9), p. 443], stated there for k = 1, checked against the original in v0.5.1;
+the derivation above is self-contained. Superseded by CONSOLIDATED.md.) Two special cases:
 - g = 1: β = Σ_{h=0}^{d−1} r^h ≡ 0 (mod m), since (r − 1)β = r^d − 1 ≡ 0 and r − 1 is a unit mod m.
   So det(z − π(A^aB^b)) = z^d − ω^b, **independent of a, k and r**.
 - g = d (b = d b'): π(A^aB^b) = diag(ξ^{a k r^u} ω^{b'})_u.
