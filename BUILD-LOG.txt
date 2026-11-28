@@ -1,0 +1,17 @@
+BUILD LOG: fresh-clone build of the Lean project (lean/), 2026-11-28 08:15 UTC
+
+Clone: git clone of this repository at commit 136b26d (v0.5.0 content).
+Toolchain: leanprover/lean4:v4.33.1; Mathlib 0df444a360eaa60ab8c11dca51a86af692955474 (lake-manifest.json).
+Dependencies: NOT downloaded. lean/.lake/packages was an APFS copy-on-write copy of the .lake/packages directory
+of a local formal-conjectures checkout pinned to the same Mathlib revision (prebuilt Mathlib oleans).
+A normal build is: cd lean && lake exe cache get && lake build.
+Command: cd lean && lake build
+
+✔ [8706/8708] Built Thm1 (31s)
+ℹ [8707/8708] Built Check (5.8s)
+info: Check.lean:78:0: 'Q53Check.general' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:79:0: 'Q53Check.dim17' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:80:0: 'Q53Check.subgroups_differ' depends on axioms: [propext, Quot.sound]
+info: Check.lean:81:0: 'Q53Check.relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (8708 jobs).
+lake build rc=0 time=53s
