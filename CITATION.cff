@@ -4,7 +4,7 @@ title: "Isospectral spherical space forms of dimension 1 mod 4 with non-isomorph
 authors:
   - family-names: Kao
     given-names: Ming-Chih
-    affiliation: Stanford University
+    orcid: "https://orcid.org/0000-0001-7274-9430"
 type: software
 abstract: >-
   Answers Questions 5.3 and 5.4 of Colantonio-Lauret (arXiv:2602.12939). Theorem 1: for every odd prime d there are
