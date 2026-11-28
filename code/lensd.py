@@ -34,19 +34,22 @@ def lenshash(m,H,P,W,zs):
             tot=(tot+pow(den,P-2,P))%P
         out.append(tot)
     return tuple(out)
-d=int(sys.argv[1]); lo,hi=int(sys.argv[2]),int(sys.argv[3])
-for m in range(lo,hi+1,2):
-    if gcd(m,d)!=1: continue
-    Hs=subgroups(m,d)
-    if len(Hs)<2: continue
-    P=next(P for P in range(m*10**7+1,10**14,m) if isprime(P))
-    fs=fac(P-1); g=next(g for g in range(2,P) if all(pow(g,(P-1)//f,P)!=1 for f in fs))
-    w=pow(g,(P-1)//m,P); W=[pow(w,i,P) for i in range(m)]; zs=[random.randrange(2,P-1) for _ in range(2)]
-    seen={}
-    def inv(H):
-        r=next(x for x in H if all(pow(x,c,m)!=1 for c in range(1,d)))
-        return tuple(gcd(pow(r,c,m)-1,m) for c in range(1,d+1) if d%c==0)
-    for H in Hs: seen.setdefault((inv(H),)+lenshash(m,H,P,W,zs),[]).append(H)
-    hits=[v for v in seen.values() if len(v)>1]
-    if hits: print('HIT(same Thm1.7 invariants)',m,d,hits,flush=True)
-print('done',d,lo,hi,flush=True)
+if __name__!="__main__": pass
+else:
+  d=int(sys.argv[1]); lo,hi=int(sys.argv[2]),int(sys.argv[3])
+  for m in range(lo,hi+1,2):
+      if gcd(m,d)!=1: continue
+      Hs=subgroups(m,d)
+      if len(Hs)<2: continue
+      P=next(P for P in range(m*10**7+1,10**14,m) if isprime(P))
+      fs=fac(P-1); g=next(g for g in range(2,P) if all(pow(g,(P-1)//f,P)!=1 for f in fs))
+      w=pow(g,(P-1)//m,P); W=[pow(w,i,P) for i in range(m)]; zs=[random.randrange(2,P-1) for _ in range(2)]
+      seen={}
+      def inv(H):
+          r=next(x for x in H if all(pow(x,c,m)!=1 for c in range(1,d)))
+          return tuple(gcd(pow(r,c,m)-1,m) for c in range(1,d+1) if d%c==0)
+      for H in Hs: seen.setdefault((inv(H),)+lenshash(m,H,P,W,zs),[]).append(H)
+      hits=[v for v in seen.values() if len(v)>1]
+      if hits: print('HIT(same Thm1.7 invariants)',m,d,hits,flush=True)
+  print('done',d,lo,hi,flush=True)
+  
