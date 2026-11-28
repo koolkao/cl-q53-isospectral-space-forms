@@ -1,6 +1,6 @@
 # Isospectral spherical space forms of dimension ≡ 1 (mod 4) with non-isomorphic fundamental groups: an answer to Colantonio–Lauret, Question 5.3 (preliminary)
 
-Version 0.4.1 (preliminary, 28 November 2026).
+Version 0.5.0 (preliminary, 28 November 2026).
 
 ## The questions
 
@@ -34,7 +34,7 @@ question: [koolkao/mo503314-two-primes](https://github.com/koolkao/mo503314-two-
 for odd d: `theorem mo503314` in `lean/Main.lean`, whose hypothesis is exactly (*); Proposition 5(d) uses the
 absolute-value form, which rests on the refereed paper proof in that repository's NOTE.md).
 
-**Main document (v0.4.1): [CONSOLIDATED.md](CONSOLIDATED.md)** — Theorems 1–3, Proposition 5, the open case (d, t) = (3, 2) in dimension 11 with its reduction and negative numerics; refereed as a whole by Fable (CORRECT) and Astra 6.2 (FIXABLE; all fixes applied). Earlier per-result write-ups: [NOTE.md](NOTE.md) (Theorems 1–2) [DIM7.md](DIM7.md) (Theorem 3) and [DIM11-D6.md](DIM11-D6.md) (Proposition 5). Numerical checks: [code/](code/); CONSOLIDATED.md §8 says exactly what each script checks (tolerances, what is
+**Main document (v0.4.1, unchanged in v0.5.0): [CONSOLIDATED.md](CONSOLIDATED.md)** — Theorems 1–3, Proposition 5, the open case (d, t) = (3, 2) in dimension 11 with its reduction and negative numerics; refereed as a whole by Fable (CORRECT) and Astra 6.2 (FIXABLE; all fixes applied). Earlier per-result write-ups: [NOTE.md](NOTE.md) (Theorems 1–2) [DIM7.md](DIM7.md) (Theorem 3) and [DIM11-D6.md](DIM11-D6.md) (Proposition 5). Numerical checks: [code/](code/); CONSOLIDATED.md §8 says exactly what each script checks (tolerances, what is
 asserted and what is only printed, recorded outputs). None of them is part of a proof.
 
 ## Review status (honest scope)
@@ -52,8 +52,13 @@ asserted and what is only printed, recorded outputs). None of them is part of a 
 - Independent referee (Gemini 4 Neon): every step correct; **FIXABLE** presentation gaps (minimality bookkeeping,
   oddness of m, displaying (*) explicitly, quoting Q5.4). All were applied before this release.
 - Not yet done: an Astra review, a full novelty check, and reading Ikeda (J. Math. Soc. Japan 35 (1983)) in full
-  (we hold only its first page). **No Lean formalization in this release** (a Lean proof of Theorem 1's eigenvalue
-  matching is in progress).
+  (we hold only its first page).
+- **Lean (new in v0.5.0):** [lean/](lean/) machine-checks Theorem 1's eigenvalue matching. It proves, for every
+  prime d and every commutative ring, that A₁^aB^b and A₂^aB^b have equal characteristic polynomials under the
+  transversal condition, plus the dimension-17 instance (`Q53Check.general`, `Q53Check.dim17`, `lean/Check.lean`).
+  Axioms: propext, Classical.choice and Quot.sound only. Fresh-clone build: [BUILD-LOG.txt](BUILD-LOG.txt). The
+  geometric steps (strong isospectrality from almost conjugacy, freeness, non-isomorphism) are not formalized;
+  see [lean/README-lean.md](lean/README-lean.md). Theorems 2 and 3 and Proposition 5 are not formalized.
 - Recency check (28 Nov 2026): the only newer related paper we found, Colantonio
   [arXiv:2609.01920](https://arxiv.org/abs/2609.01920), treats d = 2 with isomorphic groups and does not address
   Q5.3 or Q5.4.
