@@ -1,6 +1,6 @@
 # Isospectral spherical space forms of dimension ≡ 1 (mod 4) with non-isomorphic fundamental groups: an answer to Colantonio–Lauret, Question 5.3 (preliminary)
 
-Version 0.1.0 (preliminary, 28 November 2026).
+Version 0.2.0 (preliminary, 28 November 2026).
 
 ## The questions
 
@@ -21,6 +21,7 @@ M. Colantonio and E. A. Lauret, *The fundamental group of a spherical space form
 | Answer to Q5.4 | **No.** Their Theorem 4.4 needs n = 2d (so d is a power of 2); the pairs of Theorem 1 have d an odd prime and n = d². | from Theorem 1 |
 | Theorem 2 | For **irreducible** representations the answer is no for every odd d: isospectral (2d − 1)-dimensional space forms of this type have isomorphic fundamental groups. This extends Ikeda's theorem for odd prime d (Osaka J. Math. 17 (1980)). | paper proof; uses our MO 503314 theorem (below) |
 | Corollary | 17 is the smallest dimension ≡ 1 (mod 4) with such a pair. | paper proof |
+| Theorem 3 (new in v0.2.0) | **Dimension 7, Type I:** isospectral 7-dimensional spherical space forms with a Type I fundamental group have isomorphic fundamental groups. This settles the Type I part of the "dimension 7: unknown" entry in [CL, Question 5.1]; groups of Wolf types II–VI are not treated. | paper proof ([DIM7.md](DIM7.md)); referee Fable CORRECT; numerics: no d = 4 lens coincidence for m ≤ 6001 (`code/lensd.py`) |
 
 The examples of Theorem 1 use **reducible** representations (sums over transversals of K = H₁H₂ ≤ (ℤ/m)ˣ). The key
 fact is that for A^aB^b with gcd(b, d) = 1 the eigenvalues do not depend on r or k, so the map A^aB^b ↦ A^aB^b matches
@@ -30,7 +31,7 @@ Theorem 2 reduces isospectrality to the identity (*) of MathOverflow 503314 and 
 question: [koolkao/mo503314-two-primes](https://github.com/koolkao/mo503314-two-primes) (v1.0.0, full Lean proof
 for odd d).
 
-Full write-up: [NOTE.md](NOTE.md). Numerical checks: [code/](code/) (`check17.py`, `checkgen.py`: equal
+Full write-up: [NOTE.md](NOTE.md) (Theorems 1–2) and [DIM7.md](DIM7.md) (Theorem 3). Numerical checks: [code/](code/) (`check17.py`, `checkgen.py`: equal
 characteristic polynomials / eigenvalue multisets for every group element in the dimension-17 and dimension-49
 examples; `lens11.py`: an exploratory search in dimension 11, inconclusive).
 
