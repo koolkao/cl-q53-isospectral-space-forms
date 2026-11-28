@@ -9,7 +9,10 @@ def run(m):
     if len(Hs)<2: return None
     P=next(P for P in range(m*10**7+1,10**14,m) if isprime(P))
     fs=fac(P-1); g=next(g for g in range(2,P) if all(pow(g,(P-1)//f,P)!=1 for f in fs))
-    w=pow(g,(P-1)//m,P); W=[pow(w,i,P) for i in range(m)]; zs=[random.randrange(2,P-1) for _ in range(2)]
+    w=pow(g,(P-1)//m,P); W=[pow(w,i,P) for i in range(m)]; zs=[]
+    while len(zs)<2:
+        z0=random.randrange(2,P-1)
+        if pow(z0,m,P)!=1: zs.append(z0)  # exclude poles (z^m = 1)
     def F(S):
         out=[]
         for z in zs:

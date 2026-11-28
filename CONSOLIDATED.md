@@ -51,7 +51,8 @@ cycles C of (z^{|C|} − (product of the entries along C)), and the product alon
 
   (E)  det(z − π(A^a B^b)) = Π_{u_0=0}^{g−1} ( z^L − ξ^{a k β r^{u_0}} ω^{b/g} ).
 
-(This is Ikeda's formula [Ik83, (3.9)] quoted in [CL, proof of Thm 4.4].) Two special cases:
+(This agrees with the formula that [CL, proof of Thm 4.4] quotes from Ikeda [Ik83, (3.9)]; we have not checked
+[Ik83] itself. The derivation above is self-contained.) Two special cases:
 - g = 1: β = Σ_{h=0}^{d−1} r^h ≡ 0 (mod m), since (r − 1)β = r^d − 1 ≡ 0 and r − 1 is a unit mod m.
   So det(z − π(A^aB^b)) = z^d − ω^b, **independent of a, k and r**.
 - g = d (b = d b'): π(A^aB^b) = diag(ξ^{a k r^u} ω^{b'})_u.
@@ -90,10 +91,13 @@ group U_m, so the images are equal.) Here H_1 ≠ H_2.
 
 (iv) Dimension: 2d·d − 1 = 2d² − 1; d odd gives d² ≡ 1 (mod 8), so 2d² − 1 ≡ 1 (mod 16). ∎
 
-*Question 5.4.* [CL, Thm 4.4] requires n = 2d. By [CL, Lem 2.2] (see [CL, Rem 4.5]) this forces d, and hence n,
-to be powers of 2, so its pairs have even group order and dimension 2dt − 1 ≡ 3 (mod 4). The pairs of Theorem 1
-have d odd, d² | n and dimension ≡ 1 (mod 4), so they are not instances of [CL, Thm 4.4]. Since d, m and n are
-isomorphism invariants, this does not change after passing to isomorphic groups.
+*Question 5.4.* [CL, Theorem 4.4] reads (v2, §4.2): "Let Γ1 = Γd(m,n,r1) and Γ2 = Γd(m,n,r2) be non-cyclic fixed
+point free Type I groups. If n = 2d and r1r2 ≡ −1 (mod m), then S^{2dp−1}/(ρ^{(1)}_{k1,l1} ⊕ ⋯ ⊕ ρ^{(1)}_{kp,lp})(Γ1)
+and S^{2dp−1}/(ρ^{(2)}_{k1,l1} ⊕ ⋯ ⊕ ρ^{(2)}_{kp,lp})(Γ2) are strongly isospectral for all integers k1, l1, …, kp, lp
+satisfying gcd(kj, m) = 1 = gcd(lj, n) for all j." So every pair it produces has group order mn = 2dm, which is
+even. (By [CL, Lem 2.2] and [CL, Rem 4.5], d and n are then powers of 2, and the dimension 2dp − 1 is ≡ 3 (mod 4).)
+Take n = d² in Theorem 1. The groups then have odd order md², so neither group is isomorphic to any group of even
+order, whatever presentation is chosen. Hence the pairs of Theorem 1 are not explained by [CL, Thm 4.4].
 
 **Existence for every odd prime d.** By Dirichlet take primes p ≠ q with p ≡ q ≡ 1 (mod d), m = pq, g ∈ U_p and
 h ∈ U_q of order d, r_1 ≡ (g, h), r_2 ≡ (g, h²) by CRT. Then ord r_i = d, r_i − 1 is a unit (both coordinates ≠ 1),
@@ -106,7 +110,8 @@ K = {x ∈ U_91 : x³ = 1}, k_j = k'_j ∈ {1, 29, 29² = 22 (mod 91)} (29 ≡ 1
 l = 1: S^17 / ρ(Γ_3(91, 9, 16)) and S^17 / ρ(Γ_3(91, 9, 9)), groups of order 819.
 
 **17 is the smallest dimension ≡ 1 (mod 4) with such a pair.** In dimension 2D − 1 ≡ 1 (mod 4) every fundamental
-group is of Type I [CL, §1] with d·t = D (t = number of irreducible summands, all of dimension 2d). Dimension 1 is trivial (only circles). Dimensions 5, 9 and 13: no such pair, by Ikeda ([Ik80b, Thm 3.9] for
+group is of Type I ([CL, §1]: "the fundamental group of a spherical space form of dimension congruent to
+1 (mod 4) is necessarily of Type I"; see [Wolf, Ch. 7]) with d·t = D (t = number of irreducible summands, all of dimension 2d). Dimension 1 is trivial (only circles). Dimensions 5, 9 and 13: no such pair, by Ikeda ([Ik80b, Thm 3.9] for
 dimension 5 and [Ik80b, Thm 3.1] for 9 and 13, as quoted in the [CL, Question 5.1] table). Theorem 1 gives a pair in
 dimension 17.
 
@@ -156,7 +161,9 @@ the same for all 2d/κ contributing a. So 𝒜 has a pole of order exactly κ at
 So (*) holds for all k ∈ ℤ, with r_1, r_2 of order d mod m, gcd(r_i − 1, m) = 1, gcd(m, d) = 1 (d | n).
 
 Step 3. By the MO 503314 theorem for odd d — for ALL m and ALL odd d ≥ 3 (composite d included), hypotheses:
-gcd(m, d) = 1, ord_m r_i = d, gcd(r_i − 1, m) = 1, (*) for all k [MO503314] — ⟨r_1⟩ = ⟨r_2⟩, so Γ_1 ≅ Γ_2 by [CL, Prop 2.5]. ∎
+gcd(m, d) = 1, ord_m r_i = d, gcd(r_i − 1, m) = 1, (*) for all k [MO503314, Theorem; Lean: `theorem mo503314` in `lean/Main.lean` of release v1.0.0, commit
+566defa, whose hypothesis `hstar` is exactly (*) for all k ∈ ℤ, with r_i ∈ ℤ, `orderOf (r_i : ZMod m) = d`,
+`Int.gcd (r_i − 1) m = 1`, `Nat.Coprime m d` and `Odd d`] — ⟨r_1⟩ = ⟨r_2⟩, so Γ_1 ≅ Γ_2 by [CL, Prop 2.5]. ∎
 
 Remarks. (1) Theorem 2 extends the *irreducible* part of Ikeda [Ik80b, Thm 3.1] (d odd prime) to every odd d: the
 fundamental group is audible among (2d−1)-dimensional space forms whose Type I group has this d (one irreducible
@@ -276,7 +283,9 @@ same type. So each of the 6 contributing terms has a double pole with the same l
 Equality for i = 1, 2, after taking the absolute square root and then dividing by |1 − ζ_e^{−2k_0}| ≠ 0, is |(**)| of MO 503314 for
 (m_3, d = 3, x_1, x_2) at k = (m_3/e)k_0. For k ≡ 0 (mod m_3) both sides vanish. The hypotheses of the MO 503314
 theorem hold: ord_{m_3} x_i = 3, gcd(x_i − 1, m_3) = 1 and gcd(m_3, 3) = 1. That theorem uses only the absolute
-values in (*) ([MO503314]). It gives ⟨x_1⟩ = ⟨x_2⟩.
+values in (*) ([MO503314], NOTE.md, Statement and Part I: the proof uses Φ_G, defined with absolute values). It
+gives ⟨x_1⟩ = ⟨x_2⟩. (This absolute-value form is the paper theorem; the Lean theorem `mo503314` assumes (*) itself,
+so this step rests on the refereed paper proof, not on the Lean check.)
 
 **(e) Reduction to the cross case.** Replacing r_2 by r_2^5 = r_2^{−1} (same subgroup) inverts x_2 and y_2 and keeps
 r_2 ≡ −1 (mod m_2). So we may assume x_2 = x_1 =: x. If y_2 = y_1, then r_2 = r_1. If y_2 = y_1^{−1} and m_3 = 1, then
@@ -328,7 +337,7 @@ weights +1, +1, −1, −1. The u-values are distinct mod 7: for x = 2 they are 
 are {3, 2} against {1, 4}. Column y − 1 of F∘(−1) is u ↦ F(−u, 1 − y), and 1 − y ∈ V would need y ∈ {3, 3/2} with
 y² − y + 1 ∈ {7, 7/4}, i.e. q = 7 = p. That is excluded. So G(·, y − 1) is nonconstant, a contradiction.
 (q = 7 = p is excluded.) Independent computer check, not needed for the proof: for all p, q < 200 and all x, y the
-double-centred G is nonzero (num/cross6.py; the referee's exact re-implementation ran to p, q < 260). ∎
+double-centred G is nonzero (code/cross6.py; the referee's exact re-implementation ran to p, q < 260). ∎
 
 So (f) and Lemma 6 contradict the cross case, and Proposition 5 follows. ∎
 
@@ -355,28 +364,59 @@ out lens isospectrality for m = pq with H_1 = ⟨(x,y)⟩, H_2 = ⟨(x,y²)⟩ a
   (1/c(H_1))(1/D(H_1,λ_1) + 1/D(H_1,λ_1^{−1})) = (1/c(H_2))(1/D(H_2,λ_2) + 1/D(H_2,λ_2^{−1})),
   where c(H) = Π_{g∈±H∖1}(1 − ζ^{g−1}), D(H,λ) = Π_{h∈±H}(1 − ζ^{λh−1}) and ζ = ζ_{pq}.
   The character method does not handle a sum of two reciprocals. This stratum is OPEN.
-- *Numerics, generic stratum.* num/res32.py works in double precision and flags pairs within relative distance
+- *Numerics, generic stratum.* code/res32.py works in double precision and flags pairs within relative distance
   1e−11; every flagged pair is rechecked with 50-digit mpmath. It found no candidate for any pq ≤ 40000 with
   p, q ≡ 1 (mod 3). Earlier runs with a looser tolerance produced near-misses at relative distance 4e−11 to 8e−8;
-  these are genuine non-equalities. The prime-level analogue (num/prime32.py, q < 2000) has no coincidence. Full
-  lens-function searches (num/lens11.py, all m ≤ 679 and all coset pairs; num/lens32.py, normalised) found no
+  these are genuine non-equalities. The prime-level analogue (code/prime32.py, q < 2000) has no coincidence. Full
+  lens-function searches (code/lens11.py, all m ≤ 679 and all coset pairs; code/lens32.py, normalised, m ≤ 4001) found no
   coincidence.
 
-## 8. Numerical checks
-- Theorem 1: explicit 18×18 matrices for the dimension-17 pair; equal characteristic polynomials on all 819
-  elements; equal Ikeda functions at random z (num/check17.py). Further pairs with d = 3, 5 (num/checkgen.py).
-- Theorem 3: for odd m ≤ 6001, no two distinct admissible ⟨r⟩ of order 4 with equal [CL, Thm 1.7] invariants give
-  isospectral lens spaces (num/lensd.py). [CL, Table 1] lists only d ∈ {8, 16}.
-- Proposition 5: Lemma 6 checked for p, q < 200 (num/cross6.py).
+## 8. Numerical checks (exactly what each script does; none is part of a proof)
+- `code/check17.py [l]` (dimension-17 pair, one l per run; runs with l = 1, 2). It builds the 18×18 real matrices of
+  ρ(A), ρ(B) for both groups. It asserts the relations A^m = B^n = 1 and BAB^{−1} = A^r, and asserts fixed point
+  freeness (every non-identity element has all eigenvalues at distance > 1e−6 from 1). It prints booleans for
+  H_1 ≠ H_2 and for "the cosets cover K on both sides". It counts the elements A^aB^b (all 819) whose
+  characteristic-polynomial coefficients, rounded to 6 decimals, differ between the two sides. Recorded output: 0.
+  It also prints |F_1(z) − F_2(z)| for Ikeda's function at 4 seeded random complex z. Recorded: ≤ 5e−13. There is
+  no asserted threshold.
+- `code/checkgen.py d p q c n l` (further pairs: (3, 133, 9), (3, 91, 27, l = 2), (5, 341, 25), (5, 451, 25,
+  l = 2)). It asserts the group relations, but does not test freeness. For each element it compares the sorted
+  eigen-angles of the two sides at tolerance 1e−7 and prints the mismatch count. Recorded: 0 for each run. The
+  side-2 transversal is k^{2j+1} (j = 0..d−1), a reordering of the side-1 list k^j. An earlier, immediately
+  overwritten assignment in the script is dead code.
+- `code/lensd.py d lo hi` (Theorem 3 and Proposition 5 consistency). For each odd m in the range and each admissible
+  ⟨r⟩ of order d, it hashes the lens function Σ_a Π_s ((1 − ξ^{as}z)(1 − ξ^{−as}z))^{−1} at 2 random points z mod a
+  prime P ≡ 1 (mod m). It reports pairs with equal hashes and equal [CL, Thm 1.7] invariants
+  (gcd(r^c − 1, m), c | d). Recorded: none for d = 4 and odd m ≤ 30001, and none for d = 6 and m ≤ 20001. Positive
+  control: it finds the [CL] pair ⟨2⟩, ⟨42⟩ for d = 8, m = 85. Sample points with z^m ≡ 1 (mod P), where a term has
+  a pole, are now excluded (v0.4.1; before, pow(0, P − 2, P) = 0 would have silently dropped such a term).
+- `code/cross6.py P Q` (Lemma 6, redundant). For primes p ≡ 1 (mod 3) and q ≡ 1 (mod 6) below the bounds, and every
+  x of order 3 and y of order 6, it tests whether the double-centred G is identically 0. Recorded: never, for
+  p, q < 200.
+- `code/lens11.py`, `code/lens32.py`, `code/res32.py`, `code/verify32.py`, `code/prime32.py` (open case (3,2),
+  exploratory). They run lens-hash searches (all coset pairs for m ≤ 679; normalised for m ≤ 4001), the level-pq residue
+  identity in double precision at relative tolerance 1e−11 with 50-digit mpmath rechecks of flagged pairs (none
+  flagged, pq ≤ 40000), and the prime-level analogue (q < 2000). This is evidence only.
+- [CL, Table 1] (their search, irreducible ρ_{1,1}, order ≤ 30000) lists only d ∈ {8, 16}.
 
 ## References
-- [CL] M. Colantonio, E. A. Lauret, The fundamental group of a spherical space form is not audible, arXiv:2602.12939 v2 (2026).
+- [CL] M. Colantonio, E. A. Lauret, The fundamental group of a spherical space form is not audible, Documenta Math.
+  (2026), doi:10.4171/dm/1102 (published 4 Nov 2026, per Crossref); arXiv:2602.12939 v2. Section, theorem and
+  question numbers here refer to arXiv v2.
+- [Gi85] P. Gilkey, On spherical space forms with meta-cyclic fundamental group which are isospectral but not
+  equivariant cobordant, Compositio Math. 56 (1985) 171–200 (as cited in [CL]; it proves that Ikeda's examples
+  [Ik83] are strongly isospectral).
 - [Ik80a] A. Ikeda, On the spectrum of a Riemannian manifold of positive constant curvature, Osaka J. Math. 17 (1980) 75–93.
 - [Ik80b] A. Ikeda, On the spectrum of a Riemannian manifold of positive constant curvature II, Osaka J. Math. 17 (1980) 691–762.
 - [Ik83] A. Ikeda, On spherical space forms which are isospectral but not isometric, J. Math. Soc. Japan 35 (1983) 437–444.
-- [Wolf] J. A. Wolf, Spaces of Constant Curvature, 6th ed., AMS Chelsea, 2011; [Wolf01] J. A. Wolf, Isospectrality for spherical space forms, Results Math. 40 (2001) 321–338.
+- [Wolf] J. A. Wolf, Spaces of Constant Curvature, 6th ed., AMS Chelsea, 2011; [Wolf01] J. A. Wolf, Isospectrality for spherical space forms, Results Math. 40 (2001) 321–338,
+  doi:10.1007/BF03322715 (Cor. 2.13: almost conjugate groups give strongly isospectral quotients, as cited in
+  [CL, Prop 4.3]); the representation classification is used via [CL, Thm 4.1] (= [Wolf, Thm 5.5.10]).
 - [Col26] M. Colantonio, Isospectral and not strongly isospectral spherical space forms with non-cyclic fundamental group, arXiv:2609.01920.
-- [MO503314] Jeff K, MO 503314 for odd d (2026), github.com/koolkao/mo503314-two-primes v1.0.0 (Zenodo DOI via the repository).
+- [MO503314] M.-C. Kao, MathOverflow 503314: the odd-d conjecture holds (2026), github.com/koolkao/mo503314-two-primes
+  release v1.0.0 (commit 566defa). Paper theorem: NOTE.md, "Theorem" (Statement section) with proof in Part I. Lean:
+  `theorem mo503314`, lean/Main.lean (independent restatement in lean/Check.lean). The MathOverflow question
+  (mathoverflow.net/q/503314) has no posted answer; the theorem is our solution.
 
 ---
 Revision note (28 Nov 2026): revised after two independent fresh-context reviews of the whole note (Fable; Astra

@@ -19,7 +19,10 @@ def run(m,d=3,t=2):
     P=next(P for P in range(m*10**6+1,10**12,m) if isprime(P))
     g=next(g for g in range(2,P) if all(pow(g,(P-1)//f,P)!=1 for f in set(fac(P-1))))
     w=pow(g,(P-1)//m,P); W=[pow(w,i,P) for i in range(m)]
-    zs=[random.randrange(2,P-1) for _ in range(2)]
+    zs=[]
+    while len(zs)<2:
+        z0=random.randrange(2,P-1)
+        if pow(z0,m,P)!=1: zs.append(z0)  # exclude poles (z^m = 1)
     def F(S):
         out=[]
         for z in zs:

@@ -35,7 +35,8 @@ cycles C of (z^{|C|} − (product of the entries along C)), and the product alon
 
   (E)  det(z − π(A^a B^b)) = Π_{u_0=0}^{g−1} ( z^L − ξ^{a k β r^{u_0}} ω^{b/g} ).
 
-(This is Ikeda's formula [Ik83, (3.9)] quoted in [CL, proof of Thm 4.4].) Two special cases:
+(This agrees with the formula that [CL, proof of Thm 4.4] quotes from Ikeda [Ik83, (3.9)]; the derivation above
+is self-contained. Superseded by CONSOLIDATED.md.) Two special cases:
 - g = 1: β = Σ_{h=0}^{d−1} r^h ≡ 0 (mod m), since (r − 1)β = r^d − 1 ≡ 0 and r − 1 is a unit mod m.
   So det(z − π(A^aB^b)) = z^d − ω^b, **independent of a, k and r**.
 - g = d (b = d b'): π(A^aB^b) = diag(ξ^{a k r^u} ω^{b'})_u.
