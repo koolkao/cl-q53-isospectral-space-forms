@@ -1,0 +1,32 @@
+{
+  "title": "Isospectral spherical space forms of dimension ≡ 1 (mod 4) with non-isomorphic fundamental groups: an answer to Colantonio–Lauret, Question 5.3 (preliminary)",
+  "upload_type": "software",
+  "version": "0.1.0",
+  "creators": [
+    {
+      "name": "Kao, Ming-Chih",
+      "affiliation": "Stanford University"
+    }
+  ],
+  "description": "Answers Questions 5.3 (yes) and 5.4 (no) of M. Colantonio and E. A. Lauret, 'The fundamental group of a spherical space form is not audible' (arXiv:2602.12939). Theorem 1: for every odd prime d there are strongly isospectral spherical space forms of dimension 2d²−1 ≡ 1 (mod 4) with non-isomorphic Type I fundamental groups; smallest case S^17/Γ_3(91,9,16) vs S^17/Γ_3(91,9,9) (order 819), from reducible representations. Theorem 2: for irreducible representations, isospectral (2d−1)-dimensional space forms have isomorphic fundamental groups for every odd d, extending Ikeda (1980), via our MathOverflow 503314 theorem (Lean-checked for odd d). Corollary: 17 is the smallest dimension ≡ 1 (mod 4) with such a pair. Preliminary: paper proofs with numerical checks; referees Fable (CORRECT) and Gemini 4 Neon (fixable presentation gaps, all fixed); no Lean; full novelty check pending. Text and code written by Claude Code agents directed by the author, who is responsible for the work.",
+  "license": "Apache-2.0",
+  "keywords": [
+    "spherical space forms",
+    "isospectral manifolds",
+    "Laplace spectrum",
+    "fundamental group",
+    "representation theory"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "arXiv:2602.12939",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "https://github.com/koolkao/mo503314-two-primes",
+      "relation": "references",
+      "scheme": "url"
+    }
+  ]
+}
