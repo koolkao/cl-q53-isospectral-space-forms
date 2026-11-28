@@ -15,7 +15,7 @@ abstract: >-
   via the MO 503314 theorem. Corollary: 17 is the smallest such dimension. Theorem 3: in dimension 7, isospectral space forms with Type I fundamental group have isomorphic fundamental groups. Proposition 5: the same in dimension 11 for irreducible (d,t)=(6,1); (3,2) open. Paper proofs with numerical checks;
   referees Fable (CORRECT) and Gemini 4 Neon (fixable presentation gaps, fixed). No Lean. Text and code written by
   Claude Code agents directed by the author, who is responsible for the work.
-version: 0.3.0
+version: 0.4.0
 date-released: 2026-11-28
 license: Apache-2.0
 repository-code: "https://github.com/koolkao/cl-q53-isospectral-space-forms"

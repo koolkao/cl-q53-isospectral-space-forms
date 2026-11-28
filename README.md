@@ -1,6 +1,6 @@
 # Isospectral spherical space forms of dimension ≡ 1 (mod 4) with non-isomorphic fundamental groups: an answer to Colantonio–Lauret, Question 5.3 (preliminary)
 
-Version 0.3.0 (preliminary, 28 November 2026).
+Version 0.4.0 (preliminary, 28 November 2026).
 
 ## The questions
 
@@ -32,11 +32,13 @@ Theorem 2 reduces isospectrality to the identity (*) of MathOverflow 503314 and 
 question: [koolkao/mo503314-two-primes](https://github.com/koolkao/mo503314-two-primes) (v1.0.0, full Lean proof
 for odd d).
 
-Full write-up: [NOTE.md](NOTE.md) (Theorems 1–2) [DIM7.md](DIM7.md) (Theorem 3) and [DIM11-D6.md](DIM11-D6.md) (Proposition 5). Numerical checks: [code/](code/) (`check17.py`, `checkgen.py`: equal
+**Main document (v0.4.0): [CONSOLIDATED.md](CONSOLIDATED.md)** — Theorems 1–3, Proposition 5, the open case (d, t) = (3, 2) in dimension 11 with its reduction and negative numerics; refereed as a whole by Fable (CORRECT) and Astra 6.2 (FIXABLE; all fixes applied). Earlier per-result write-ups: [NOTE.md](NOTE.md) (Theorems 1–2) [DIM7.md](DIM7.md) (Theorem 3) and [DIM11-D6.md](DIM11-D6.md) (Proposition 5). Numerical checks: [code/](code/) (`check17.py`, `checkgen.py`: equal
 characteristic polynomials / eigenvalue multisets for every group element in the dimension-17 and dimension-49
 examples; `lens11.py`: an exploratory search in dimension 11, inconclusive).
 
 ## Review status (honest scope)
+
+- v0.4.0: the consolidated note was refereed as a whole from clean copies: Fable OVERALL CORRECT (conditional on the MO 503314 theorem, Lean-checked for odd d); Astra 6.2 OVERALL FIXABLE (Theorems 1–3 and the Corollary correct; Proposition 5 / Lemma 6 correct with the m₃ = 1 / m₆ = 1 qualification; one false sentence in the §7 reduction replaced by Astra's level-grouping argument). All fixes applied ([reviews/](reviews/)).
 
 - Independent referee (Fable, fresh context): **OVERALL CORRECT** (Theorem 1 unconditionally; Theorem 2 and the
   minimality corollary rely on the MO 503314 theorem, which is Lean-checked for odd d).
