@@ -1,17 +1,33 @@
 # Isospectral spherical space forms of dimension ≡ 1 (mod 4) with non-isomorphic fundamental groups: an answer to Colantonio–Lauret, Question 5.3 (preliminary)
 
-Version 0.5.1 (preliminary, 28 November 2026). v0.5.1: Ikeda 1983 read in full; citations made page-specific; no overlap with our results.
+Version 0.5.2 (preliminary, 29 November 2026). v0.5.2: literature update for Question 5.1 (the Documenta version, and an earlier computational preprint on the dimension-7 and dimension-11 Type I cases); see [CHANGELOG.md](CHANGELOG.md).
 
 ## The questions
 
 M. Colantonio and E. A. Lauret, *The fundamental group of a spherical space form is not audible*, Documenta Math.
 (2026), [doi:10.4171/dm/1102](https://doi.org/10.4171/dm/1102); [arXiv:2602.12939](https://arxiv.org/abs/2602.12939)
-(v2, 13 Aug 2026; numbering below follows v2), ask:
+(v2, 13 Aug 2026; numbering below follows v2, and Questions 5.1, 5.3 and 5.4 are unchanged in the published
+Documenta version, where Question 5.1 is on p. 21), ask:
 
 - **Question 5.3.** Are there isospectral spherical space forms of dimension ≡ 1 (mod 4) with non-isomorphic
   fundamental groups?
 - **Question 5.4.** Does their Theorem 4.4 explain all pairs of isospectral spherical space forms with
   non-isomorphic fundamental groups?
+
+They also ask (**Question 5.1**) for the smallest dimension of such a pair; their table lists dimensions 7 and 11 as
+unknown. Theorem 3 and Proposition 5 below concern the Type I part of that question.
+
+**Prior computational work on Question 5.1.** An AI-generated preprint, *Isospectral spherical space forms with
+non-isomorphic fundamental groups in dimensions 7 and 11: an exhaustive search over the groups of Type I*
+(Korea Superintelligence Labs, 7 September 2026, <https://ideosphere.ai/papers/isospec-ssf-small>; not
+peer-reviewed), reports computational exclusions for all three Type I cells: no isospectral pair with
+non-isomorphic groups of order up to 100,000 for (d, t) = (4, 1) in dimension 7, up to 200,000 for (6, 1) in
+dimension 11, and up to 10,000 for (3, 2) in dimension 11. It predates our work on the computational side, and we
+had missed it in earlier versions. Our Theorem 3 and Proposition 5 give general proofs that remove the order bounds
+for (4, 1) and (6, 1). The cell (3, 2) remains open; that preprint's order bound is the best known there, and our
+own (3, 2) numerics (level m = pq in the generic stratum, pq ≤ 40,000) are complementary. We thank GitHub user
+**555tery** for pointing us to this preprint (lefttosolve2/open-math-agents PR #89918). We could not re-run its
+computations, since its code is not public, so its numbers are recorded as its claims.
 
 ## Results
 
@@ -60,7 +76,9 @@ asserted and what is only printed, recorded outputs). None of them is part of a 
   (p. 443), and the proof of our Theorem 1 uses his method (an explicit bijection of the groups matching
   characteristic polynomials, then his Cor 1.2, p. 439); what is new is applying it to two different subgroups
   ⟨r_1⟩ ≠ ⟨r_2⟩ with reducible representations.
-- Not yet done: a full novelty check beyond Ikeda 1983 and [CL].
+- v0.5.2: cites the earlier computational preprint on the Type I cells of Question 5.1 (see "Prior computational
+  work" above; pointer from 555tery) and Question 5.1's page in the Documenta version.
+- Not yet done: a full novelty check beyond Ikeda 1983, [CL] and that preprint.
 - **Lean (new in v0.5.0):** [lean/](lean/) machine-checks Theorem 1's eigenvalue matching. It proves, for every
   prime d and every commutative ring, that A₁^aB^b and A₂^aB^b have equal characteristic polynomials under the
   transversal condition, plus the dimension-17 instance (`Q53Check.general`, `Q53Check.dim17`, `lean/Check.lean`).
@@ -79,7 +97,10 @@ used via [CL, Thm 4.1]) are due to the cited authors. The eigenvalue formula (E)
 The element-by-element matching in Theorem 1 follows Ikeda's proof of his Theorem 1 ([Ik83], (3.10)–(3.11), p. 443,
 with Cor 1.2, p. 439), which he applied to isomorphic groups. Strong isospectrality from almost conjugacy: Wolf, Results Math. 40 (2001), Cor. 2.13
 (doi:10.1007/BF03322715), via [CL, Prop 4.3]. Gilkey, Compositio Math. 56 (1985), proved Ikeda's 1983 examples
-strongly isospectral. Novelty: new as far as we searched (28 Nov 2026).
+strongly isospectral. Bounded computational exclusions for the Type I cells (4, 1), (6, 1) and (3, 2) of Question 5.1
+were reported first in the Korea Superintelligence Labs preprint of 7 September 2026 (ideosphere.ai, above); our
+contribution there is the general proofs for (4, 1) and (6, 1). Thanks to 555tery for the pointer. Novelty: new as
+far as we searched (29 Nov 2026).
 The text and code were written by Claude Code agents directed by the author, who is responsible for the work.
 
 License: Apache-2.0.

@@ -1,6 +1,6 @@
 # Isospectral spherical space forms with Type I fundamental groups: answers to Questions 5.3 and 5.4 of Colantonio–Lauret, and dimensions 7 and 11
 
-**Status:** preliminary (28 Nov 2026). Each theorem was checked by an independent fresh-context referee (Fable;
+**Status:** preliminary (28 Nov 2026; literature update 29 Nov 2026, v0.5.2). Each theorem was checked by an independent fresh-context referee (Fable;
 Gemini 4 Neon for §3–4). AI-assisted work; the human author is responsible for every claim.
 
 ## 1. Introduction and results
@@ -18,7 +18,8 @@ Only the absolute values of (*) are used.
 > **[CL, Question 5.3].** Are there isospectral spherical space forms of dimension ≡ 1 (mod 4) with non-isomorphic
 > fundamental groups? **[CL, Question 5.4].** Does [CL, Theorem 4.4] explain all pairs of isospectral spherical space
 > forms with non-isomorphic fundamental groups? **[CL, Question 5.1]** asks for the smallest such dimension; the
-> table there lists dimensions 7 and 11 as unknown (even for Type I groups).
+> table there lists dimensions 7 and 11 as unknown (even for Type I groups). (Question 5.1 is on p. 21 of the
+> published Documenta version, unchanged from arXiv v2.)
 
 | Result | Statement |
 |---|---|
@@ -31,6 +32,15 @@ Only the absolute values of (*) are used.
 
 What remains open in [CL, Question 5.1]: dimension 7 for groups of Wolf types II–VI; dimension 11 for Type I with
 (d,t) = (3,2) and for non-Type-I groups.
+
+*Earlier computational work.* [KSL26], an AI-generated preprint of 7 September 2026, reports bounded computational
+exclusions for all three Type I cells: no isospectral pair with non-isomorphic groups of order mn ≤ 100,000 for
+(d,t) = (4,1) (dimension 7), mn ≤ 200,000 for (6,1) and mn ≤ 10,000 for (3,2) (dimension 11), certified by
+evaluating Ikeda's generating function modulo primes. It predates our work on the computational side and describes
+its results as bounded negatives. Theorem 3 and Proposition 5 remove the order bounds for (4,1) and (6,1); (3,2)
+remains open, with [KSL26]'s bound the best known on group order and our §7 numerics complementary. We thank GitHub
+user 555tery for the pointer (lefttosolve2/open-math-agents PR #89918). [KSL26]'s code is not public, so we could
+not re-run it.
 
 ## 2. Eigenvalues of ρ_{k,l}(A^a B^b)
 
@@ -348,6 +358,10 @@ So (f) and Lemma 6 contradict the cross case, and Proposition 5 follows. ∎
 
 ## 7. The open case: dimension 11, (d,t) = (3,2)
 
+*Prior bound.* [KSL26, Thm 4.3] reports, by computation, that no pair of non-isomorphic non-cyclic Type I groups
+with d = 3 and equal order at most 10,000 gives isospectral S^{11}/(ρ_1 ⊕ ρ_2)(Γ), for every choice of irreducible
+summands. Our numerics below cover a different range (the reduced level m = pq in the generic stratum).
+
 Here S_i = k_1H_i ⊎ k_2H_i, and we normalise k_1 = 1, k_2 = λ_i. By Step 1 of §4 (valid for any t), isospectrality
 implies isospectrality of the lens spaces L(m; S_1) and L(m; S_2).
 
@@ -407,7 +421,8 @@ out lens isospectrality for m = pq with H_1 = ⟨(x,y)⟩, H_2 = ⟨(x,y²)⟩ a
 ## References
 - [CL] M. Colantonio, E. A. Lauret, The fundamental group of a spherical space form is not audible, Documenta Math.
   (2026), doi:10.4171/dm/1102 (published 4 Nov 2026, per Crossref); arXiv:2602.12939 v2. Section, theorem and
-  question numbers here refer to arXiv v2.
+  question numbers here refer to arXiv v2; Questions 5.1, 5.3 and 5.4 are unchanged in the Documenta version
+  (Question 5.1 on p. 21).
 - [Gi85] P. Gilkey, On spherical space forms with meta-cyclic fundamental group which are isospectral but not
   equivariant cobordant, Compositio Math. 56 (1985) 171–200 (as cited in [CL]; it proves that Ikeda's examples
   [Ik83] are strongly isospectral).
@@ -420,6 +435,9 @@ out lens isospectrality for m = pq with H_1 = ⟨(x,y)⟩, H_2 = ⟨(x,y²)⟩ a
 - [Wolf] J. A. Wolf, Spaces of Constant Curvature, 6th ed., AMS Chelsea, 2011; [Wolf01] J. A. Wolf, Isospectrality for spherical space forms, Results Math. 40 (2001) 321–338,
   doi:10.1007/BF03322715 (Cor. 2.13: almost conjugate groups give strongly isospectral quotients, as cited in
   [CL, Prop 4.3]); the representation classification is used via [CL, Thm 4.1] (= [Wolf, Thm 5.5.10]).
+- [KSL26] Korea Superintelligence Labs (AI-generated; generator "Machina Mathematica"; no human author named), *Isospectral spherical space forms with non-isomorphic fundamental groups in dimensions 7 and 11: an exhaustive search over the groups of Type I*, preprint, 7 September 2026, https://ideosphere.ai/papers/isospec-ssf-small (AI-reviewed only; not peer-reviewed; its code is not public). Theorems 4.1–4.3: bounded
+  computational exclusions for the Type I cells (4,1), (6,1), (3,2) of [CL, Question 5.1]. Pointed out to us by
+  555tery (lefttosolve2/open-math-agents PR #89918).
 - [Col26] M. Colantonio, Isospectral and not strongly isospectral spherical space forms with non-cyclic fundamental group, arXiv:2609.01920.
 - [MO503314] M.-C. Kao, MathOverflow 503314: the odd-d conjecture holds (2026), github.com/koolkao/mo503314-two-primes
   release v1.0.0 (commit 566defa). Paper theorem: NOTE.md, "Theorem" (Statement section) with proof in Part I. Lean:
